@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amrit Tamang - Backend Developer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav-container">
+            <a href="#home" class="logo">Amrit Tamang</a>
+            <div class="nav-menu" id="navMenu">
+                <a href="#work" class="nav-link">Work</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            <button class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content fade-in">
+                <h1 class="hero-title">
+                    Scalable backend solutions,<br>
+                    designed with precision.<br>
+                    Built to perform.
+                </h1>
+                <p class="hero-subtitle">
+                    A backend developer crafting robust, high-performance systems<br>
+                    that power modern applications.
+                </p>
+                <a href="#contact" class="btn btn-primary">Start a Project</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-label">About</span>
+                <h2 class="section-title">
+                    Building powerful backend systems that balance technical excellence<br>
+                    with clarity and maintainability, creating robust solutions<br>
+                    that support real-world business goals.
+                </h2>
+            </div>
+            <div class="about-grid">
+                <div class="about-item fade-in">
+                    <h3 class="about-number">01</h3>
+                    <h4 class="about-item-title">API Development</h4>
+                    <p class="about-item-text">
+                        RESTful and GraphQL APIs designed for performance, scalability, and ease of integration.
+                    </p>
+                </div>
+                <div class="about-item fade-in">
+                    <h3 class="about-number">02</h3>
+                    <h4 class="about-item-title">Database Architecture</h4>
+                    <p class="about-item-text">
+                        Optimized database design and management for SQL and NoSQL systems.
+                    </p>
+                </div>
+                <div class="about-item fade-in">
+                    <h3 class="about-number">03</h3>
+                    <h4 class="about-item-title">Cloud Infrastructure</h4>
+                    <p class="about-item-text">
+                        Scalable cloud solutions with AWS, Azure, and modern DevOps practices.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Work Section -->
+    <section class="work" id="work">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-label">Recent Work</span>
+            </div>
+            
+            <!-- Project 1 -->
+            <div class="project fade-in">
+                <div class="project-image">
+                    <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&q=80" alt="E-commerce Platform">
+                </div>
+                <div class="project-content">
+                    <span class="project-number">Recent Work - 1/3</span>
+                    <h3 class="project-title">E-commerce Platform</h3>
+                    <p class="project-description">
+                        Built a scalable microservices architecture handling 100K+ daily transactions. 
+                        Implemented Redis caching, message queues, and real-time inventory management 
+                        with 99.9% uptime SLA.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">Node.js</span>
+                        <span class="tag">PostgreSQL</span>
+                        <span class="tag">Redis</span>
+                        <span class="tag">Docker</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="project fade-in">
+                <div class="project-image">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80" alt="Analytics Dashboard">
+                </div>
+                <div class="project-content">
+                    <span class="project-number">Recent Work - 2/3</span>
+                    <h3 class="project-title">Real-time Analytics Dashboard</h3>
+                    <p class="project-description">
+                        Developed a real-time data pipeline processing millions of events daily. 
+                        WebSocket implementation for live updates, with MongoDB aggregation pipelines 
+                        for complex analytics queries.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">MongoDB</span>
+                        <span class="tag">WebSocket</span>
+                        <span class="tag">AWS</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="project fade-in">
+                <div class="project-image">
+                    <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=1200&q=80" alt="Healthcare API">
+                </div>
+                <div class="project-content">
+                    <span class="project-number">Recent Work - 3/3</span>
+                    <h3 class="project-title">Healthcare Management System</h3>
+                    <p class="project-description">
+                        HIPAA-compliant API system managing patient records and appointments. 
+                        Implemented end-to-end encryption, audit logging, and role-based access 
+                        control with OAuth 2.0.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">Java</span>
+                        <span class="tag">Spring Boot</span>
+                        <span class="tag">MySQL</span>
+                        <span class="tag">Security</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="services-intro fade-in">
+                <p class="services-text">
+                    From startup MVPs to enterprise-grade systems and scalable SaaS platforms, 
+                    I tailor each solution to your specific technical requirements and business goals. 
+                    Clear communication, clean code, and systems engineered to perform long after deployment.
+                </p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <h4 class="service-title">Startups & SaaS</h4>
+                    <p class="service-description">
+                        Fast-growing companies that need robust backend infrastructure to support 
+                        rapid scaling. I help build systems that are reliable, maintainable, and 
+                        ready for growth.
+                    </p>
+                </div>
+                
+                <div class="service-card fade-in">
+                    <h4 class="service-title">Enterprise Solutions</h4>
+                    <p class="service-description">
+                        Complex systems requiring high security, compliance, and integration 
+                        with legacy infrastructure. Proven track record of delivering mission-critical 
+                        applications.
+                    </p>
+                </div>
+                
+                <div class="service-card fade-in">
+                    <h4 class="service-title">API & Integration</h4>
+                    <p class="service-description">
+                        Need reliable APIs or system integration? I design and implement APIs 
+                        that are well-documented, performant, and built with your team's workflow 
+                        in mind.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Showcase -->
+    <section class="tech-stack">
+        <div class="container">
+            <div class="tech-grid fade-in">
+                <div class="tech-item">
+                    <h5>Languages</h5>
+                    <p>Node.js, Python, Java, Go</p>
+                </div>
+                <div class="tech-item">
+                    <h5>Databases</h5>
+                    <p>PostgreSQL, MongoDB, Redis, MySQL</p>
+                </div>
+                <div class="tech-item">
+                    <h5>Cloud & DevOps</h5>
+                    <p>AWS, Docker, Kubernetes, CI/CD</p>
+                </div>
+                <div class="tech-item">
+                    <h5>Tools & Frameworks</h5>
+                    <p>Express, Django, Spring Boot, GraphQL</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-content fade-in">
+                <h2 class="contact-title">
+                    High-performance systems,<br>
+                    designed and built with precision.
+                </h2>
+                <p class="contact-subtitle">
+                    Book a discovery call. Get a technical assessment, clear timeline, 
+                    and transparent pricing. No sales pitch, no hidden costs.
+                </p>
+                <div class="contact-buttons">
+                    <a href="mailto:amrit@example.com" class="btn btn-primary">Start a Project</a>
+                    <a href="mailto:amrit@example.com" class="btn btn-secondary">amrit@example.com</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h6 class="footer-heading">Menu</h6>
+                    <a href="#work" class="footer-link">Work</a>
+                    <a href="#about" class="footer-link">About</a>
+                    <a href="#services" class="footer-link">Services</a>
+                    <a href="#contact" class="footer-link">Contact</a>
+                </div>
+                
+                <div class="footer-column">
+                    <h6 class="footer-heading">Connect</h6>
+                    <a href="https://github.com/amritkumargaldentamang" class="footer-link" target="_blank">GitHub</a>
+                    <a href="https://linkedin.com/in/yourprofile" class="footer-link" target="_blank">LinkedIn</a>
+                    <a href="https://twitter.com/yourhandle" class="footer-link" target="_blank">Twitter</a>
+                    <a href="mailto:amrit@example.com" class="footer-link">Email</a>
+                </div>
+                
+                <div class="footer-column">
+                    <h6 class="footer-heading">Insights</h6>
+                    <a href="#" class="footer-link">Blog</a>
+                    <a href="#" class="footer-link">Case Studies</a>
+                    <a href="#" class="footer-link">Tech Stack</a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2026 Amrit Tamang. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
