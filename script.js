@@ -1,4 +1,55 @@
 // ================================
+// Preloader
+// ================================
+
+window.addEventListener('load', () => {
+    const preloader = document.getElementById('preloader');
+    const preloaderBar = document.getElementById('preloaderBar');
+    
+    // Simulate loading progress
+    let progress = 0;
+    const loadingInterval = setInterval(() => {
+        progress += Math.random() * 30;
+        if (progress > 100) progress = 100;
+        
+        preloaderBar.style.width = progress + '%';
+        
+        if (progress >= 100) {
+            clearInterval(loadingInterval);
+            setTimeout(() => {
+                preloader.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }, 500);
+        }
+    }, 200);
+    
+    // Hide preloader after 3 seconds max
+    setTimeout(() => {
+        clearInterval(loadingInterval);
+        preloaderBar.style.width = '100%';
+        setTimeout(() => {
+            preloader.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }, 300);
+    }, 2500);
+});
+
+// Prevent scroll during preload
+document.body.style.overflow = 'hidden';
+
+// ================================
+// Scroll Progress Bar
+// ================================
+
+const scrollProgress = document.getElementById('scrollProgress');
+
+window.addEventListener('scroll', () => {
+    const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const scrolled = (window.pageYOffset / windowHeight);
+    scrollProgress.style.transform = `scaleX(${scrolled})`;
+});
+
+// ================================
 // Smooth Scroll & Navigation
 // ================================
 
@@ -39,6 +90,186 @@ window.addEventListener('scroll', () => {
     
     lastScrollTop = scrollTop;
 });
+
+// ================================
+// Magnetic Button Effect
+// ================================
+
+const magneticButtons = document.querySelectorAll('.magnetic');
+
+magneticButtons.forEach(button => {
+    button.addEventListener('mousemove', (e) => {
+        const rect = button.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        
+        const maxMove = 15;
+        const moveX = (x / rect.width) * maxMove;
+        const moveY = (y / rect.height) * maxMove;
+        
+        button.style.transform = `translate(${moveX}px, ${moveY}px)`;
+    });
+    
+    button.addEventListener('mouseleave', () => {
+        button.style.transform = 'translate(0, 0)';
+    });
+});
+
+// ================================
+// 3D Tilt Effect for Project Images
+// ================================
+
+const tiltElements = document.querySelectorAll('.tilt-effect');
+
+tiltElements.forEach(element => {
+    element.addEventListener('mousemove', (e) => {
+        const rect = element.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        
+        const rotateX = (y - centerY) / 15;
+        const rotateY = (centerX - x) / 15;
+        
+        element.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.05, 1.05, 1.05)`;
+    });
+    
+    element.addEventListener('mouseleave', () => {
+        element.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
+    });
+});
+
+// ================================
+// Animated Stat Counters
+// ================================
+
+const statNumbers = document.querySelectorAll('.stat-number');
+let statsAnimated = false;
+
+const animateStats = () => {
+    statNumbers.forEach(stat => {
+        const target = parseInt(stat.getAttribute('data-count'));
+        const duration = 2000; // 2 seconds
+        const increment = target / (duration / 16); // 60fps
+        let current = 0;
+        
+        const updateCounter = () => {
+            current += increment;
+            if (current < target) {
+                stat.textContent = Math.floor(current);
+                requestAnimationFrame(updateCounter);
+            } else {
+                stat.textContent = target;
+            }
+        };
+        
+        updateCounter();
+    });
+};
+
+// Trigger stats animation when scrolled into view
+const statsSection = document.querySelector('.hero-stats');
+
+if (statsSection) {
+    const statsObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting && !statsAnimated) {
+                statsAnimated = true;
+                animateStats();
+                statsObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.5 });
+    
+    statsObserver.observe(statsSection);
+}
+
+// ================================
+// Contact Form Validation & Submission
+// ================================
+
+const contactForm = document.getElementById('contactForm');
+const formMessage = document.getElementById('formMessage');
+
+if (contactForm) {
+    contactForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        // Get form data
+        const formData = new FormData(contactForm);
+        const data = {
+            name: formData.get('name'),
+            email: formData.get('email'),
+            subject: formData.get('subject'),
+            message: formData.get('message')
+        };
+        
+        // Basic validation
+        if (!data.name || !data.email || !data.message) {
+            showMessage('Please fill in all required fields.', 'error');
+            return;
+        }
+        
+        // Email validation
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(data.email)) {
+            showMessage('Please enter a valid email address.', 'error');
+            return;
+        }
+        
+        // Simulate form submission (replace with actual API call)
+        try {
+            // Disable submit button
+            const submitBtn = contactForm.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+            
+            // Simulate API call
+            await new Promise(resolve => setTimeout(resolve, 1500));
+            
+            // Show success message
+            showMessage('Thank you! Your message has been sent successfully. I\'ll get back to you soon.', 'success');
+            contactForm.reset();
+            
+            // Re-enable button
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Send Message';
+            
+            // TODO: Replace with actual form submission
+            // Example with Formspree or similar service:
+            /*
+            const response = await fetch('YOUR_FORM_ENDPOINT', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+            
+            if (response.ok) {
+                showMessage('Message sent successfully!', 'success');
+                contactForm.reset();
+            } else {
+                showMessage('Failed to send message. Please try again.', 'error');
+            }
+            */
+            
+        } catch (error) {
+            showMessage('An error occurred. Please try again later.', 'error');
+        }
+    });
+}
+
+function showMessage(message, type) {
+    formMessage.textContent = message;
+    formMessage.className = `form-message ${type}`;
+    formMessage.style.display = 'block';
+    
+    // Hide message after 5 seconds
+    setTimeout(() => {
+        formMessage.style.display = 'none';
+    }, 5000);
+}
 
 // ================================
 // Intersection Observer for Animations
@@ -93,19 +324,21 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 // ================================
 
 const hero = document.querySelector('.hero');
+const heroContent = document.querySelector('.hero-content');
 
-window.addEventListener('scroll', () => {
-    const scrolled = window.pageYOffset;
-    const heroContent = document.querySelector('.hero-content');
-    
-    if (heroContent && scrolled < window.innerHeight) {
-        heroContent.style.transform = `translateY(${scrolled * 0.5}px)`;
-        heroContent.style.opacity = 1 - (scrolled / window.innerHeight);
-    }
-});
+if (heroContent) {
+    window.addEventListener('scroll', () => {
+        const scrolled = window.pageYOffset;
+        
+        if (scrolled < window.innerHeight) {
+            heroContent.style.transform = `translateY(${scrolled * 0.3}px)`;
+            heroContent.style.opacity = 1 - (scrolled / window.innerHeight) * 0.5;
+        }
+    });
+}
 
 // ================================
-// Cursor Effect (Optional Enhanced Feature)
+// Enhanced Cursor Effect
 // ================================
 
 let cursor = document.createElement('div');
@@ -161,27 +394,7 @@ interactiveElements.forEach(el => {
 // Project Image Tilt Effect
 // ================================
 
-const projectImages = document.querySelectorAll('.project-image');
-
-projectImages.forEach(img => {
-    img.addEventListener('mousemove', (e) => {
-        const rect = img.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-        
-        const rotateX = (y - centerY) / 20;
-        const rotateY = (centerX - x) / 20;
-        
-        img.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-    });
-    
-    img.addEventListener('mouseleave', () => {
-        img.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
-    });
-});
+// (Replaced with enhanced 3D tilt effect above)
 
 // ================================
 // Text Reveal Animation
@@ -265,6 +478,25 @@ document.head.appendChild(style);
 window.addEventListener('load', () => {
     // Comment out if you don't want the text reveal animation
     // initTextReveal();
+    
+    // Add smooth page entrance
+    document.body.style.opacity = '1';
+});
+
+// ================================
+// Smooth Input Focus Effects
+// ================================
+
+const formInputs = document.querySelectorAll('.form-group input, .form-group textarea');
+
+formInputs.forEach(input => {
+    input.addEventListener('focus', () => {
+        input.parentElement.style.transform = 'translateY(-2px)';
+    });
+    
+    input.addEventListener('blur', () => {
+        input.parentElement.style.transform = 'translateY(0)';
+    });
 });
 
 // ================================
@@ -347,3 +579,13 @@ if ('IntersectionObserver' in window) {
 }
 
 console.log('Portfolio initialized successfully! 🚀');
+console.log('✨ Features loaded:');
+console.log('  - Preloader with progress bar');
+console.log('  - Scroll progress indicator');
+console.log('  - Magnetic button effects');
+console.log('  - 3D tilt on project images');
+console.log('  - Animated stat counters');
+console.log('  - Contact form validation');
+console.log('  - Custom cursor effects');
+console.log('  - Noise texture overlay');
+console.log('  - Blur effects on navigation');
